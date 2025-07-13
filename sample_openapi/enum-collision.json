@@ -1,0 +1,43 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "description": "Minimal API for testing collision of enum names in generated code",
+        "title": "Enum name collision test",
+        "version": "v1"
+    },
+    "components": {
+        "schemas": {
+            "Page": {
+                "x-schema-name": "Page",
+                "description": "Metadata about a page.",
+                "type": "object",
+                "required": [
+                    "id", "type", "href", "name", "isHidden", "isEffectivelyHidden", "browserLink", "children",
+                    "contentType"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of the page.",
+                        "example": "canvas-IjkLmnO"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "The type of this resource.",
+                        "enum": ["page"],
+                        "x-tsType": "Type.Page"
+                    }
+                }
+            },
+            "PageType": {
+                "x-schema-name": "PageType",
+                "description": "The type of a page in a doc.",
+                "type": "string",
+                "enum": ["canvas", "embed", "syncPage"],
+                "x-tsEnumNames": ["Canvas", "Embed", "SyncPage"]
+            }
+        }
+    },
+    "paths": {}
+}
